@@ -1,14 +1,40 @@
 # Git Flow
 
+Le projet s'appuie sur l'intégration d'Heroku avec Github pour déployer des versions de test/développement et de pré-production :
+
+- [les *Review Apps*](https://devcenter.heroku.com/articles/github-integration-review-apps#changes) : des déploiements temporaires correspondant à une *Pull Request*
+- [une application gratuite](https://www.heroku.com/pricing) : déploiement automatisé à partir de `master`.
+
 ## Branches
 
-- `master` :
+- `origin/master` :
+  - branche principale
   - correspond à la pré-production
-  - aucun commit ne peut être poussé directement
+  - *pull request* obligatoire : aucun commit ne peut être poussé directement
+  - automatiquement déployée sur Heroku : <https://elgeopaso-dev.herokuapp.com/>
 
-- `develop` :
-  - correspond à la plateforme de développement
-  - déployée sur Heroku
+- `origin/develop` :
+  - branche générique pour le développement actif
+
+- `origin/housekeeping` :
+  - branche dédiée aux opérations courantes de maintenance, mise à jour des dépendances, etc.
+
+## Processus type
+
+1. Une nouvelle branche est créée ou une existante est utilisée
+
+2. Des changements sont apportés dans cette branche et poussés vers la branche principale (master) via une pull-request. Un déploiement temporaire est effectué sur une URL mi-aléatoire. Exemple :
+
+    - travail sur l'amélioration de la lecture du RSS pour gérer les problèmes d'encodage : <https://github.com/Guts/elgeopaso/pull/9>
+    - déploiement temporaire correspondant : <https://el-geo-paso-rss-parser-xxsprem.herokuapp.com/> - l'URL est indiqué sur la pull request
+
+3. Une fois les changements achevés et validés, ils sont fusionnés dans la branche principale (*merged*) qui est automatiquement déployée sur Heroku : <https://elgeopaso-dev.herokuapp.com/>
+
+4. Lorsqu'une nouvelle version est finalisée, un [numéro de version](product_life.md) est ajouté via un `git tag`.
+
+> Pour comprendre l'étiquetage des commits, voir <https://git-scm.com/book/en/v2/Git-Basics-Tagging> ou [Divers - Utilitaires](miscellaneous.md).
+
+----
 
 ## Déploiement
 
@@ -25,7 +51,6 @@
 2. Générer une paire de clés SSH :
 
     ```bash
-    # s'ajouter aux utilisateurs
     ssh-keygen -f ~/.ssh/git_elgeopaso_rsa -t rsa -b 4096 -C "elpaso@georezo.net"
     ```
 
@@ -73,11 +98,11 @@ git clone --branch develop git@github.com:Guts/elgeopaso.git /var/www/elgeopaso/
 Ajouter le dépôt distant correspondant au serveur :
 
 ```powershell
-git remote add deploy-preproduction ssh://geotribu@elgeopaso.georezo.net/srv/git/elgeopaso.git/
+git remote add deploy/production ssh://geotribu@elgeopaso.georezo.net/srv/git/elgeopaso.git/
 ```
 
 Pour publier :
 
 ```powershell
-git push deploy-preproduction master
+git push deploy/production master
 ```

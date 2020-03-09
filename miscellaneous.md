@@ -1,5 +1,25 @@
 # Utilitaires et divers
 
+## Etiqueter un commit pour publier une version
+
+Commande exemple dans un terminal *git*, où `XXXXXX` est la signature (hash) du commit :
+
+```git
+git tag -a 1.5.0 XXXXXXX -m "Mars 2020"
+git push origin 1.5.0
+```
+
+En cas d'erreur, il est possible de renommer une étiquette :
+
+```git
+git tag new old
+git tag -d old
+git push origin :refs/tags/old
+git push --tags
+```
+
+----
+
 ## Générer le modèle graphique de la base de données
 
 [Graph models, inclus dans la boîte à outils Django Extensions](http://django-extensions.readthedocs.io/en/latest/graph_models.html), permet de générer un graphique récapitulatif de la base de données :
