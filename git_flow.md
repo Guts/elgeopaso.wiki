@@ -3,7 +3,7 @@
 Le projet s'appuie sur l'intégration d'Heroku avec Github pour déployer des versions de test/développement et de pré-production :
 
 - [les *Review Apps*](https://devcenter.heroku.com/articles/github-integration-review-apps#changes) : des déploiements temporaires correspondant à une *Pull Request*
-- [une application gratuite](https://www.heroku.com/pricing) : déploiement automatisé à partir de `master`.
+- [une application gratuite](https://www.heroku.com/pricing) : déploiement automatisé à partir de `master` sur <https://elgeopaso-dev.herokuapp.com/>.
 
 ## Branches
 
