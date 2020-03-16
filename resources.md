@@ -7,6 +7,8 @@
 ## Django
 
 - <http://sametmax.com/comment-servir-les-fichiers-statiques-avec-django-en-dev-et-en-prod/>
+- [Écriture de tests dans Django](https://docs.djangoproject.com/fr/2.2/topics/testing/overview/)
+- [Articulation entre PyTest, Coverage et le lanceur de tests intégrés à Django ](https://adamj.eu/tech/2019/04/30/getting-a-django-application-to-100-percent-coverage/)
 
 ----
 
@@ -20,7 +22,7 @@
 
 #### Git flow
 
-- [Deploy to reote server with Git](https://medium.com/@francoisromain/vps-deploy-with-git-fea605f1303b)
+- [Deploy to remote server with Git](https://medium.com/@francoisromain/vps-deploy-with-git-fea605f1303b)
 
 #### Nginx
 
