@@ -69,13 +69,31 @@ cd ~/scripts
 git clone git@gist.github.com:36672e8730244764b4a047f6584bd66d.git git-flow-deploy
 
 # créer les dossiers requis
+# dossier temporaire le temps du déploiement
 sudo mkdir -p /srv/tmp/
 sudo chgrp -R users /srv/tmp/
 sudo chmod g+w /srv/tmp/
 
-sudo mkdir -p /srv/www/
-sudo chgrp -R users /srv/www/
-sudo chmod g+w /srv/www/
+# dossier du déploiement
+sudo mkdir -p /var/www/
+sudo chgrp -R users /var/www/
+sudo chmod g+w /var/www/
+
+# dépôt git vide
+sudo mkdir -p /srv/git/elgeopaso.git
+cd /srv/git/elgeopaso.git
+sudo git init --bare
+sudo chgrp -R users .
+sudo chmod -R g+rwX .
+sudo find . -type d -exec chmod g+s '{}' +
+sudo git config core.sharedRepository group
+
+# ajouter le git hook
+cd hooks/
+sudo touch post-receive
+sudo chmod +x post-receive
+sudo nano post-receive
+# copier le contenu du fichier: .deploy/git-hooks/post-receive
 ```
 
 > Voir son billet de blog : <https://medium.com/@francoisromain/vps-deploy-with-git-fea605f1303b>
