@@ -12,7 +12,7 @@
 
 Renommer fichier `example.env` en `docker.env` et compléter :
 
-```env
+```ini
 # DEVELOPMENT
 DJANGO_DEBUG=1
 USE_DOCKER=1
