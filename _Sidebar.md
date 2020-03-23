@@ -22,6 +22,7 @@
 
 - [Configuration](settings)
 - [Installation initiale](production)
+- [Base de données](database)
 - [Déploiement](git_flow)
 - [Sauvegarde](backup)
 - [Tâches planifiées](scheduled_tasks)

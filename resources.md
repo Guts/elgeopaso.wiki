@@ -20,6 +20,8 @@
 
 ### Serveur
 
+- [Django with Postgres, Nginx, and Gunicorn on Debian 8](https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-debian-8#create-a-gunicorn-systemd-service-file)
+
 #### Git flow
 
 - [Deploy to remote server with Git](https://medium.com/@francoisromain/vps-deploy-with-git-fea605f1303b)
