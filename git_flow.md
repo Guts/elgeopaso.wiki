@@ -68,59 +68,31 @@ mkdir ~/scripts
 cd ~/scripts
 git clone git@gist.github.com:36672e8730244764b4a047f6584bd66d.git git-flow-deploy
 
-# créer les dossiers requis
-# dossier temporaire le temps du déploiement
-sudo mkdir -p /srv/tmp/
-sudo chgrp -R users /srv/tmp/
-sudo chmod g+w /srv/tmp/
+# lancer le script
+source git-flow-deploy/project-create elgeopaso
 
-# dossier du déploiement
-sudo mkdir -p /var/www/
-sudo chgrp -R users /var/www/
-sudo chmod g+w /var/www/
-
-# dépôt git vide
-sudo mkdir -p /srv/git/elgeopaso.git
-cd /srv/git/elgeopaso.git
-sudo git init --bare
-sudo chgrp -R users .
-sudo chmod -R g+rwX .
-sudo find . -type d -exec chmod g+s '{}' +
-sudo git config core.sharedRepository group
-
-# ajouter le git hook
-cd hooks/
-sudo touch post-receive
-sudo chmod +x post-receive
+# modifier le git hook
+cd /srv/git/elgeopaso.git/hooks/
 sudo nano post-receive
-# copier le contenu du fichier: .deploy/git-hooks/post-receive
+
+# copier le contenu du fichier : .deploy/git-hooks/post-receive
 ```
 
-> Voir son billet de blog : <https://medium.com/@francoisromain/vps-deploy-with-git-fea605f1303b>
+Ressources :
 
-#### Cloner
-
-```bash
-# branche de développement
-git clone --branch develop git@github.com:Guts/elgeopaso.git /var/www/elgeopaso/development
-
-# branche principale = préproduction
-git clone --branch master git@github.com:Guts/elgeopaso.git /var/www/elgeopaso/preproduction
-
-# dernier commit étiqueté (tag) = productio
-git clone --branch develop git@github.com:Guts/elgeopaso.git /var/www/elgeopaso/production
-```
+- [le fichier du hook post-receive dans le dépôt](https://github.com/Guts/elgeopaso/blob/master/.deploy/git-hooks/post-receive.sh)
+- Voir le billet de blog lié : <https://medium.com/@francoisromain/vps-deploy-with-git-fea605f1303b>
 
 ### Depuis la machine locale
 
 Ajouter le dépôt distant correspondant au serveur :
 
 ```powershell
-git remote add deploy/production ssh://geotribu@elgeopaso.georezo.net/srv/git/elgeopaso.git/
+git remote add deploy-prod ssh://geotribu@elgeopaso.georezo.net/srv/git/elgeopaso.git/
 ```
 
-Pour publier :
+Pour publier (par exemple depuis master) :
 
 ```powershell
-git push deploy/production master
+git push deploy-prod master
 ```
