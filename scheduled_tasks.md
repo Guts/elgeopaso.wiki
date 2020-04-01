@@ -22,10 +22,10 @@ Insérer :
 
 ```conf
 # El Paso
-@hourly cd /var/www/elpaso && /var/www/elpaso/virtenv/bin/python /var/www/elpaso/manage.py rss2db
-@daily cd /var/www/elpaso && /var/www/elpaso/virtenv/bin/python /var/www/elpaso/manage.py clear_cache
-30 23 * * 7 cd /var/www/elpaso && /var/www/elpaso/virtenv/bin/python /var/www/elpaso/manage.py report
-05 00 * * 7 cd /var/www/elpaso && /var/www/elpaso/virtenv/bin/python /var/www/elpaso/manage.py map_builder
+@hourly cd /var/www/elgeopaso && /var/www/elgeopaso/.venv/bin/python /var/www/elgeopaso/manage.py rss2db
+@daily cd /var/www/elgeopaso && /var/www/elgeopaso/.venv/bin/python /var/www/elgeopaso/manage.py clear_cache
+30 23 * * 7 cd /var/www/elgeopaso && /var/www/elgeopaso/.venv/bin/python /var/www/elgeopaso/manage.py report
+05 00 * * 7 cd /var/www/elgeopaso && /var/www/elgeopaso/.venv/bin/python /var/www/elgeopaso/manage.py map_builder
 
 # Let's Encrypt
 0    2    *   *   *   root   /bin/bash /home/geotribu/letsencrypt/scripts/cron.sh > /home/geotribu/log/cron/letsencrypt.log
