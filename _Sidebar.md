@@ -20,12 +20,21 @@
 
 ## Production
 
-- [Configuration](settings)
+### Serveur
+
 - [Installation initiale](production)
-- [Base de données](database)
+- [Configuration](settings)
 - [Déploiement](git_flow)
-- [Sauvegarde](backup)
 - [Tâches planifiées](scheduled_tasks)
+
+### Base de données
+
+- [Base de données](database)
+- [Sauvegarde](backup)
+
+### Serveur web
+
+- [Apache](server_apache)
 
 ## Autres
 
