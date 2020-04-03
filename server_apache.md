@@ -7,12 +7,18 @@ Pour servir l'application avec Apache, retenir ces quelques points de vigilance 
 
 ## Prérequis
 
-- `apache2`
-- `apache2-dev`
+```sh
+# add repo with latest Apache version
+sudo add-apt-repository ppa:ondrej/apache2
+# install apache and dependencies
+sudo apt install apache2 apache2-dev broli
+```
 
-## 1. Identifier la bonne version du module et le chemin Python
+## Déployer l'application Django avec le module Apache WSGI 
 
-### Installer et utiliser le module inclus dans l'environnement virtuel de l'application
+### 1. Identifier la bonne version du module et le chemin Python
+
+#### Installer et utiliser le module inclus dans l'environnement virtuel de l'application
 
 ```sh
 # in project folder
@@ -28,7 +34,7 @@ mod_wsgi-express module-config
 > WSGIPythonHome "/var/www/elgeopaso/.venv"
 ```
 
-### Installer et utiliser le module directement dans Apache
+#### Installer et utiliser le module directement dans Apache
 
 ```sh
 # open root input
@@ -48,7 +54,7 @@ mod_wsgi-express install-module
 
 ----
 
-## 2. Mettre à jour la configuration Apache
+### 2. Mettre à jour la configuration Apache
 
 ```sh
 # edit Apache module wsgi loader
@@ -60,7 +66,7 @@ LoadModule wsgi_module "/usr/lib/apache2/modules/mod_wsgi-py37.cpython-37m-x86_6
 
 ----
 
-## 4. Enable site, reload and restart
+### 3. Enable site, reload and restart
 
 Validate configuration syntax:
 
@@ -83,7 +89,7 @@ sudo service apache2 restart
 
 ----
 
-## 3. Générer le certificat SSL avec Let's Encrypt
+### 4. Générer le certificat SSL avec Let's Encrypt
 
 Il s'agit principalement de la reproduction de la doc officielle : <https://certbot.eff.org/lets-encrypt/ubuntuxenial-apache>.
 
@@ -93,11 +99,11 @@ mkdir ~/letsencrypt
 cd ~/letsencrypt
 
 # enregistrer le dépôt des paquets de certbot - letsencrypt
-sudo apt-get update
-sudo apt-get install software-properties-common
+sudo apt update
+sudo apt install software-properties-common
 sudo add-apt-repository universe
 sudo add-apt-repository ppa:certbot/certbot
-sudo apt-get update
+sudo apt update
 
 # installer le certbot
 sudo apt-get install certbot python-certbot-apache
@@ -114,6 +120,23 @@ sudo certbot renew --dry-run
 
 ----
 
+## Commandes habituelles
+
+```bash
+# check full version and compilation details
+apache2ctl -V
+
+# help
+apache2ctl -h
+
+# list enabled modules
+apache2ctl -M
+
+```
+
+
+----
+
 ## Resources
 
 - [Django avec Apache et mod_wsgi](https://docs.djangoproject.com/fr/2.2/howto/deployment/wsgi/modwsgi/)
@@ -121,3 +144,4 @@ sudo certbot renew --dry-run
 - [documentation officielle du module mod_wsgi](https://modwsgi.readthedocs.io/en/develop/installation.html)
 - [Le package Python correspondant au module WSGI pour Apache](https://pypi.org/project/mod-wsgi/)
 - [Procédure de création d'un certificat SSL avec Let's Encrypt pour Apache](https://certbot.eff.org/lets-encrypt/ubuntuxenial-apache)
+- [Outil de génération de configuration Apache par Mozilla](https://ssl-config.mozilla.org/)
