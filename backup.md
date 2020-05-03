@@ -66,21 +66,21 @@ Pour un usage léger, des "fixtures" des principaux éléments nécessaires pour
 #### Sauvegarder
 
 ```bash
-python manage.py dumpdata jobs.Contract jobs.ContractVariations --indent 4 > jobs/fixtures/contracts.json
-python manage.py dumpdata jobs.JobPosition jobs.JobPositionVariations --indent 4 > jobs/fixtures/jobs.json
-python manage.py dumpdata jobs.Place jobs.PlaceVariations --indent 4 > jobs/fixtures/places.json
-python manage.py dumpdata jobs.Source --indent 4 > jobs/fixtures/sources.json
-python manage.py dumpdata jobs.Technology jobs.TechnologyVariations --indent 4 > jobs/fixtures/technos.json
-python manage.py dumpdata cms.Article cms.Category --indent 4 > cms/fixtures/content.json
+python manage.py dumpdata jobs.Contract jobs.ContractVariations > elgeopaso/jobs/fixtures/contracts.json
+python manage.py dumpdata jobs.JobPosition jobs.JobPositionVariations > elgeopaso/jobs/fixtures/metiers.json
+python manage.py dumpdata jobs.Place jobs.PlaceVariations > elgeopaso/jobs/fixtures/places.json
+python manage.py dumpdata jobs.Source > elgeopaso/jobs/fixtures/sources.json
+python manage.py dumpdata jobs.Technology jobs.TechnologyVariations > elgeopaso/jobs/fixtures/technos.json
+python manage.py dumpdata --exclude auth.permission --exclude contenttypes cms.Article cms.Category > elgeopaso/cms/fixtures/content.json
 ```
 
 #### Restaurer
 
 ```bash
-python manage.py loaddata jobs/fixtures/contracts.json
-python manage.py loaddata jobs/fixtures/jobs.json
-python manage.py loaddata jobs/fixtures/places.json
-python manage.py loaddata jobs/fixtures/sources.json
-python manage.py loaddata jobs/fixtures/technos.json
-python manage.py loaddata cms/fixtures/content.json
+python manage.py loaddata elgeopaso/jobs/fixtures/contracts.json
+python manage.py loaddata elgeopaso/jobs/fixtures/metiers.json
+python manage.py loaddata elgeopaso/jobs/fixtures/places.json
+python manage.py loaddata elgeopaso/jobs/fixtures/sources.json
+python manage.py loaddata elgeopaso/jobs/fixtures/technos.json
+python manage.py loaddata elgeopaso/cms/fixtures/content.json
 ```
