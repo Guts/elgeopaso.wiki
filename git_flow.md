@@ -94,5 +94,5 @@ git remote add deploy-prod ssh://geotribu@elgeopaso.georezo.net/srv/git/elgeopas
 Pour publier (par exemple depuis master) :
 
 ```powershell
-git push deploy-prod master
+git push --follow-tags deploy-prod master
 ```
